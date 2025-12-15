@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ../cashflow2-backend
+    container_name: cashflow-backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend-data:/app/database
+    networks:
+      - cashflow-network
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=production
+
+  frontend:
+    build: .
+    container_name: cashflow-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - cashflow-network
+
+volumes:
+  backend-data:
+
+networks:
+  cashflow-network:
+    driver: bridge

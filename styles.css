@@ -1,0 +1,562 @@
+
+/* General */
+:root {
+    --color-income-bg: #f0fdf4;
+    --color-income-border: #55b395;
+    --color-income-value: #016630;
+    --color-expense-bg: #fef2f2;
+    --color-expense-border: #ffc9c9;
+    --color-expense-value: #9f0712;
+    --color-balance-bg: #eff6ff;
+    --color-balance-border: #bedbff;
+    --color-balance-value: #193cb8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: ui-sans-serif, system-ui, sans-serif, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background-color: #ffffff;
+}
+
+/* Header */
+header {
+    text-align: center;
+    width: 100%;
+    display: grid;
+}
+
+.title h1 {
+    margin-bottom: 6px;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.title p {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Main Content */
+.main-content {
+    margin-top: 0;
+    background-color: #ffffff;
+    padding: 16px;
+}
+
+/* Loading Spinner */
+#loadingSpinner {
+    text-align: center;
+    color: #193cb8;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Top Row: Global Balance Card */
+.global-balance-card {
+    width: 400px;
+    border: 2px solid #bedbff;
+    border-radius: 12px;
+    background-color: #eff6ff;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(25, 60, 184, 0.12);
+}
+
+.global-balance-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 12px;
+}
+
+.global-balance-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.global-balance-header h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #193cb8;
+    margin: 0;
+    flex: 1;
+}
+
+.global-balance-amount {
+    font-size: 16px;
+    font-weight: 800;
+    color: #193cb8;
+    white-space: nowrap;
+}
+
+/* Calendar Container */
+#calendarContainer {
+    max-height: calc(100vh - 140px);
+    overflow: auto;
+}
+
+/* Error Banner */
+#errorBanner {
+    background: #d32f2f;
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    z-index: 100;
+}
+
+/* Form and History Boxes */
+.box {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+    padding: 0 24px 10px 24px;
+}
+
+.box h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 16px;
+    font-size: 14px;
+    margin: 10px 0 16px 0;
+}
+
+/* Form Style */
+.form-row-inline {
+    --form-gap: 8px;
+    --form-input-height: 40px;
+    --form-label-mb: 8px;
+    --form-min: 20px;
+    display: flex;
+    gap: var(--form-gap);
+    align-items: flex-end;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.form-row-inline .form-group,
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-width: var(--form-min);
+}
+
+.form-group.name-large { flex: 1.8 1 300px; }
+.form-group.form-date { flex: 1.2 1 160px; }
+.form-group.form-amount { flex: 1 1 120px; }
+.form-group.form-type { flex: 1 1 110px; }
+.form-group.form-category { flex: 1.4 1 180px; }
+.form-group.form-comment { flex: 1.2 1 200px; }
+.form-group.form-status { flex: 0 0 40px; }
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 12px;
+    margin-bottom: var(--form-label-mb);
+}
+
+.form-group input,
+.form-group textarea,
+.select-field {
+    background-color: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    line-height: 1.0;
+    width: 100%;
+    color: #1a1a1a;
+    box-sizing: border-box;
+}
+
+.form-group input,
+.form-group textarea {
+    height: var(--form-input-height);
+}
+
+.form-group.form-status input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    margin-top: 14px;
+    margin-bottom: 12px;
+    margin-left: 6px;
+}
+
+.select-field {
+    height: var(--form-input-height);
+    appearance: none;
+    background-image: url("img/iconDropdown.svg");
+    background-position: right 8px center;
+    background-repeat: no-repeat;
+    background-size: 20px;
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    transform: none;
+}
+
+.form-actions-inline {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--form-gap, 8px);
+}
+
+.submit-btn {
+    background-color: #1a1a1a;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    outline: none;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+    background-color: #333333d8;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+    margin-top: 36px;
+    margin-left: 60px;
+    margin-right: 60px;
+}
+
+.stat-card {
+    border: 1px solid;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.stat-card-income {
+    background-color: var(--color-income-bg);
+    border-color: var(--color-income-border);
+}
+
+.stat-card-expense {
+    background-color: var(--color-expense-bg);
+    border-color: var(--color-expense-border);
+}
+
+.stat-card-balance {
+    background-color: var(--color-balance-bg);
+    border-color: var(--color-balance-border);
+}
+
+.stat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.stat-card-header h2,
+.stat-card-header h3,
+.stat-card-income h2,
+.stat-card-income h3,
+.stat-card-expense h2,
+.stat-card-expense h3,
+.stat-card-balance h2,
+.stat-card-balance h3 {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.stat-card-income h2,
+.stat-card-income h3 {
+    color: var(--color-income-value);
+}
+
+.stat-card-expense h2,
+.stat-card-expense h3 {
+    color: var(--color-expense-value);
+}
+
+.stat-card-balance h2,
+.stat-card-balance h3 {
+    color: var(--color-balance-value);
+}
+
+.stat-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.stat-card-amount {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 20px;
+    margin-left: auto;
+    text-align: right;
+}
+
+.stat-card-income .stat-card-amount {
+    color: var(--color-income-value);
+}
+
+.stat-card-expense .stat-card-amount {
+    color: var(--color-expense-value);
+}
+
+.stat-card-balance .stat-card-amount {
+    color: var(--color-balance-value);
+}
+
+.stats-grid .stat-card-header h2 {
+    font-size: 13px;
+}
+
+.stats-grid .stat-card-amount {
+    font-size: 16px;
+}
+
+/* Transaction Table */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    font-family: ui-sans-serif, system-ui, sans-serif, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    border-radius: 8px;
+    background-color: #fff;
+    text-align: center;
+}
+
+thead th {
+    background-color: #fff;
+    font-weight: 600;
+    color: #1a1a1a;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+tbody td {
+    background-color: #fff;
+    padding: 4px 16px;
+    line-height: 1.0;
+    color: #1a1a1a;
+    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    vertical-align: top;
+    word-break: break-word;
+}
+
+th + th {
+    padding-left: 10px;
+}
+
+td + td {
+    padding-left: 10px;
+}
+
+.cell-income {
+    color: var(--color-income-value);
+    font-weight: bold;
+}
+
+.cell-expense {
+    color: var(--color-expense-value);
+    font-weight: bold;
+}
+
+.close {
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d32f2f;
+    cursor: pointer;
+    padding: 2px 2px;
+    border-radius: 4px;
+    transition: background 0.2s, color 0.2s;
+    user-select: none;
+}
+
+.close:hover,
+.close:focus {
+    background: #ffeaea;
+    color: #a30000;
+    outline: none;
+}
+
+.edit-btn {
+    margin-right: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Calendar Styles */
+.calendar-header {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 4px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-weight: 600;
+    font-size: 12px;
+    color: #374151;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.cal-day {
+    min-height: 60px;
+    border-radius: 8px;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e6e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cal-day.empty {
+    background: transparent;
+    border: none;
+}
+
+.cal-day-num {
+    font-weight: 700;
+    font-size: 14px;
+    color: #111827;
+}
+
+.cal-day-amounts {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.cal-day-inc {
+    color: var(--color-income-value);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.cal-day-exp {
+    color: var(--color-expense-value);
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.cal-day-balance {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.cal-day-holiday-name {
+    font-size: 11px;
+    color: #854d0e;
+    padding: 4px;
+    background: #fff8c4;
+    border-radius: 6px;
+}
+
+.cal-day.weekend {
+    background: #f3f4f6;
+}
+
+.cal-day.holiday {
+    background: #fff8c4;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.calendar-nav-btn {
+    background: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.calendar-nav-btn:hover {
+    opacity: 0.9;
+}
+
+.cal-day-num-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-day-holiday-inline {
+    font-size: 11px;
+    color: #854d0e;
+    background: #fff8c4;
+    padding: 2px 6px;
+    border-radius: 6px;
+    max-width: 110px;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+/* Calendar Only Mode */
+.calendar-only .hide-when-calendar {
+    display: none !important;
+}
+
+
