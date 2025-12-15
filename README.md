@@ -51,8 +51,9 @@ O projeto segue o **Cenário 1.1** do enunciado do MVP:
 - O back-end fornece os dados via REST
 - A API externa é consumida exclusivamente pelo back-end
 
-![Esquema Arquitetura](.\img\architecture.png)
-
+<p align="center">
+  <img src="img/architecture.png" alt="System Architecture" width="700">
+</p>
 ---
 
 ## ⚙️ Instalação e Execução
